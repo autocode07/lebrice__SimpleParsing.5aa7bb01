@@ -13,12 +13,11 @@ class Wrapper(Generic[T], ABC):
         
 
     @property
-    def dest(self) -> str:
+    def dest(self) ->str:
         """ Where the attribute will be stored in the Namespace. """
-        lineage_names: List[str] = [w.name for w in self.lineage()]
-        self._dest = ".".join(reversed([self.name] + lineage_names))
-        assert self._dest is not None
-        return self._dest
+        if self._dest is not None:
+            return self._dest
+        return self.name
 
     def lineage(self) -> List["Wrapper"]:
         lineage: List[Wrapper] = []
